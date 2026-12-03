@@ -211,11 +211,24 @@ jobs:
               esac
             done
             [ "$pending" = 0 ] && { echo "Required PR checks passed."; exit 0; }
+
+            # CI queues the required `check` job only after validate and benchmarks.
+            # Reopening during that window cancels the CI run already in progress.
+            ci_pending=$(jq '
+              [.[] | select(.app.slug == "github-actions")]
+              | if any(.[]; .name == "check") then
+                  any(.[]; .name == "check" and .status != "completed")
+                else
+                  any(.[]; .name == "validate" or .name == "benchmarks")
+                end
+            ' <<< "$runs")
+
             # When the branch already holds this head (no new push) or GitHub dropped
             # the push event, the checks never start. Close and reopen the PR once as
             # the App so the `reopened` event starts them on the same head.
-            if [ "$missing" = 1 ] && [ "$retriggered" = 0 ] && [ "$attempt" -ge 4 ]; then
-              echo "::notice::No check run for this head after 45s; reopening the PR to start them."
+            if [ "$missing" = 1 ] && [ "$ci_pending" = false ] &&
+               [ "$retriggered" = 0 ] && [ "$attempt" -ge 4 ]; then
+              echo "::notice::Required checks are missing and CI is not in progress; reopening the PR."
               GH_TOKEN="$APP_TOKEN" gh pr close "$PR_NUMBER" --repo "$REPOSITORY"
               # Never leave the PR closed: retry the reopen before giving up.
               reopened=0
