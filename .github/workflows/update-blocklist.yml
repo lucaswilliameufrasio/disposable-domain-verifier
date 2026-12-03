@@ -14,6 +14,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.ref_protected
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       pull-requests: write
       issues: write
@@ -197,12 +198,36 @@ jobs:
         run: |
           # Require the PR's own safety and CI checks on the reviewed head.
           retriggered=0
-          for attempt in $(seq 1 60); do
+          previous_ci_run=
+          idle_polls=0
+          for ((attempt = 1; attempt <= 60; attempt++)); do
             runs=$(gh api "repos/$REPOSITORY/commits/$HEAD_SHA/check-runs?per_page=100" --jq '.check_runs')
+            ci=$(gh api --method GET "repos/$REPOSITORY/actions/workflows/ci.yml/runs" \
+              -f event=pull_request -f branch=automation/update-blocklist -f head_sha="$HEAD_SHA" -f per_page=1 \
+              --jq '.workflow_runs[0] // {}')
+            ci_run=$(jq -r '.id // empty' <<< "$ci")
+            ci_status=$(jq -r '
+              if .id == null then "missing"
+              elif .status == "completed" then .conclusion
+              else "active"
+              end
+            ' <<< "$ci")
             pending=0
             missing=0
             for name in blocklist-safety check; do
-              status=$(jq -r --arg n "$name" '[.[] | select(.name == $n and .app.slug == "github-actions")] | max_by(.started_at) | if . == null then "missing" else (.status + ":" + (.conclusion // "")) end' <<< "$runs")
+              if [ "$name" = check ]; then
+                if [ "$ci_status" = missing ] || { [ "$retriggered" = 1 ] && [ "$ci_run" = "$previous_ci_run" ]; }; then
+                  pending=1
+                  missing=1
+                  continue
+                fi
+                case "$ci_status" in
+                  active) pending=1; continue ;;
+                  success) ;;
+                  *) echo "::error::CI run $ci_run finished as $ci_status; refusing to merge."; exit 1 ;;
+                esac
+              fi
+              status=$(jq -r --arg n "$name" '[.[] | select(.name == $n and .app.slug == "github-actions")] | max_by(.id) | if . == null then "missing" else (.status + ":" + (.conclusion // "")) end' <<< "$runs")
               case "$status" in
                 completed:success) ;;
                 completed:*) echo "::error::Check '$name' finished as ${status#completed:}; refusing to merge."; exit 1 ;;
@@ -211,11 +236,18 @@ jobs:
               esac
             done
             [ "$pending" = 0 ] && { echo "Required PR checks passed."; exit 0; }
-            # When the branch already holds this head (no new push) or GitHub dropped
-            # the push event, the checks never start. Close and reopen the PR once as
-            # the App so the `reopened` event starts them on the same head.
-            if [ "$missing" = 1 ] && [ "$retriggered" = 0 ] && [ "$attempt" -ge 4 ]; then
-              echo "::notice::No check run for this head after 45s; reopening the PR to start them."
+
+            # A CI run remains active even between jobs. Only retrigger after
+            # 45 seconds with a missing check and no active CI run.
+            if [ "$missing" = 1 ] && [ "$ci_status" != active ]; then
+              idle_polls=$((idle_polls + 1))
+            else
+              idle_polls=0
+            fi
+
+            # If required checks never start, retrigger them once on the same head.
+            if [ "$idle_polls" -ge 4 ] && [ "$retriggered" = 0 ]; then
+              echo "::notice::Required checks are still missing after 45s without active CI; reopening the PR."
               GH_TOKEN="$APP_TOKEN" gh pr close "$PR_NUMBER" --repo "$REPOSITORY"
               # Never leave the PR closed: retry the reopen before giving up.
               reopened=0
@@ -231,6 +263,7 @@ jobs:
                 echo "::error::Closed PR #$PR_NUMBER to restart its checks but could not reopen it; reopen it manually."
                 exit 1
               fi
+              previous_ci_run=$ci_run
               retriggered=1
             fi
             sleep 15
