@@ -197,7 +197,8 @@ jobs:
         run: |
           # Require the PR's own safety and CI checks on the reviewed head.
           retriggered=0
-          for attempt in $(seq 1 60); do
+          idle_polls=0
+          for ((attempt = 1; attempt <= 60; attempt++)); do
             runs=$(gh api "repos/$REPOSITORY/commits/$HEAD_SHA/check-runs?per_page=100" --jq '.check_runs')
             pending=0
             missing=0
@@ -215,20 +216,20 @@ jobs:
             # CI queues the required `check` job only after validate and benchmarks.
             # Reopening during that window cancels the CI run already in progress.
             ci_pending=$(jq '
-              [.[] | select(.app.slug == "github-actions")]
-              | if any(.[]; .name == "check") then
-                  any(.[]; .name == "check" and .status != "completed")
-                else
-                  any(.[]; .name == "validate" or .name == "benchmarks")
-                end
+              any(.[]; .app.slug == "github-actions" and .status != "completed"
+                and (.name == "check" or .name == "validate" or .name == "benchmarks"))
             ' <<< "$runs")
 
-            # When the branch already holds this head (no new push) or GitHub dropped
-            # the push event, the checks never start. Close and reopen the PR once as
-            # the App so the `reopened` event starts them on the same head.
-            if [ "$missing" = 1 ] && [ "$ci_pending" = false ] &&
-               [ "$retriggered" = 0 ] && [ "$attempt" -ge 4 ]; then
-              echo "::notice::Required checks are missing and CI is not in progress; reopening the PR."
+            # Give GitHub 45s to queue the next job after CI becomes idle.
+            if [ "$missing" = 1 ] && [ "$ci_pending" = false ]; then
+              idle_polls=$((idle_polls + 1))
+            else
+              idle_polls=0
+            fi
+
+            # If required checks never start, retrigger them once on the same head.
+            if [ "$idle_polls" -ge 4 ] && [ "$retriggered" = 0 ]; then
+              echo "::notice::Required checks are still missing after 45s without active CI; reopening the PR."
               GH_TOKEN="$APP_TOKEN" gh pr close "$PR_NUMBER" --repo "$REPOSITORY"
               # Never leave the PR closed: retry the reopen before giving up.
               reopened=0
