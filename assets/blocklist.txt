@@ -295,7 +295,6 @@
 3xu.studio
 4-n.us
 401010.xyz
-401202.xyz
 4057.com
 415dacjder.qzz.io
 418.dk
@@ -1475,7 +1474,6 @@ ayable.com
 ayag.cloud
 ayakamail.cf
 ayamluli.space
-ayazmarket.network
 aydas.lat
 ayndmo.com
 ayumas.store
@@ -1543,7 +1541,6 @@ b5aeh.anonbox.net
 b5c53.anonbox.net
 b5eb6.anonbox.net
 b5eyv.anonbox.net
-b5nr6.anonbox.net
 b5umv.anonbox.net
 b5y54.anonbox.net
 b5yop.anonbox.net
@@ -1558,6 +1555,7 @@ b6faz.anonbox.net
 b6fs2.anonbox.net
 b6kgo.anonbox.net
 b6mtg.anonbox.net
+b6yql.anonbox.net
 b6zel.anonbox.net
 b6zui.anonbox.net
 b755t.anonbox.net
@@ -13833,6 +13831,7 @@ yq3rh.anonbox.net
 yralexchimera.fun
 yroid.com
 yrppwsekv.top
+ysdsmail.com
 ysfuddr.top
 ysgdjd.fun
 yshdnhh.click
