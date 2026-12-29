@@ -1572,7 +1572,6 @@ b4jlg.anonbox.net
 b4l3v.anonbox.net
 b4piu.anonbox.net
 b4pp7.anonbox.net
-b4sf2.anonbox.net
 b4uc7.anonbox.net
 b4vv7.anonbox.net
 b4vvn.anonbox.net
@@ -1656,6 +1655,7 @@ bakultelo.com
 balaket.com
 balanauto.co.uk
 balawo.com
+bambi.moe
 banana.linkpc.net
 bananacomet.lol
 bananacompany.us
@@ -3135,6 +3135,7 @@ cometviolet.bond
 cometvivid.bond
 comexa.uk
 comfythings.com
+commaence.com
 commoncove.sbs
 companionlog.info
 compareshippingrates.org
@@ -4988,7 +4989,6 @@ ff7j4.anonbox.net
 ffpp.store
 ffps.fun
 fft.edu.do
-fftube.com
 ffyf.fashion
 fgmail.cyou
 fgtygcop.store
@@ -5647,6 +5647,7 @@ givmail.com
 gixenmixen.com
 gixpos.com
 gjlslubg.biz.id
+gk2te.anonbox.net
 gkd2323c.in
 gklap.anonbox.net
 gkyd3vu.loseyourip.com
