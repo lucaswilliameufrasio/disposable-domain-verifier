@@ -312,6 +312,7 @@
 4bbb.cc.cd
 4bus.io.vn
 4cjd2.anonbox.net
+4frha.anonbox.net
 4gfdsgfdgfd.tk
 4heats.com
 4iftt.anonbox.net
@@ -4095,7 +4096,6 @@ dunesunny.cyou
 dunetrue.cyou
 dunewise.bond
 dunewise.cyou
-dunhila.online
 dunkos.xyz
 dunsfoldgroup.net
 duoley.com
@@ -4125,6 +4125,7 @@ duskthorn.bond
 duskvalley.cyou
 duskwave.bond
 duskyard.cyou
+duspite.com
 dusrui.com
 dustinry.com
 dustmail.net
@@ -4321,7 +4322,6 @@ eligou.store
 eliksir.foo
 eliotkids.com
 elite.gold.edu.pl
-elite21miners.site
 elitemaint.xyz
 elitepixels.store
 elitevipatlantamodels.com
@@ -6231,7 +6231,6 @@ haveship.com
 hawkinsweirdos.com
 hawrong.com
 haydoo.com
-haynes.ddns.net
 hayys.app
 hazelcottage.top
 hazeldune.cyou
@@ -8879,6 +8878,7 @@ melbourne.edu.pl
 melbournecrest.net
 melissaar.my.id
 mellowharbor.cyou
+melodyapp.click
 melorvian.com
 meltcoo.com
 meltedbrownies.com
@@ -9985,7 +9985,6 @@ nusatenggaratimur.net
 nusjhetd.xyz
 nut.cc
 nutpa.net
-nutrijoayo.com
 nuts2trade.com
 nv6ei2v.kozow.com
 nvhrw.com
@@ -10742,7 +10741,6 @@ pobbofqd.top
 poc4756bb.camdvr.org
 pochtac.ru
 podhub.email
-podpiski24.online
 poehali-otdihat.ru
 poemment.com
 pofmagic.com
@@ -12891,7 +12889,6 @@ superrito.com
 supersave.net
 superstachel.de
 superti4r.dev
-supertopup.my.id
 superyp.com
 supliss.online
 supplementsdiary.com
@@ -14948,7 +14945,6 @@ wwwnew.eu
 wxcv.fr.nf
 wxf07.shop
 wxhp.hair
-wxnkf.anonbox.net
 wxnw.net
 wxxu.hair
 wyoxafp.com
@@ -15548,7 +15544,6 @@ zoomdayinst.biz.id
 zoomintens.com
 zoomisme.io
 zoomku.pro
-zooms.pro
 zorg.fr.nf
 zouz.fr.nf
 zovion.com
